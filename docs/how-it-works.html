@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Source of docs/how-it-works.png. Render: Chrome headless, 1280x600 at 2x. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --accent:#FA5D29; --ink:#F4EFEA; --muted:#A99F98; --line:rgba(255,255,255,.12); --card:rgba(255,255,255,.05); --good:#3BC47A; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1280px; height:600px; font-family:'Inter Tight',system-ui,sans-serif; color:var(--ink);
+         background:linear-gradient(135deg,#43181D 0%,#17120F 62%); padding:56px 64px; display:flex; flex-direction:column; }
+  .eyebrow { color:var(--accent); font-size:15px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  h1 { font-size:44px; font-weight:600; letter-spacing:-.02em; line-height:1.1; margin:10px 0 36px; }
+  h1 em { font-style:normal; color:var(--accent); }
+
+  .row { display:grid; grid-template-columns:150px 1fr; align-items:center; gap:20px; margin-bottom:26px; }
+  .label { font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); line-height:1.35; }
+  .label b { display:block; font-size:22px; letter-spacing:0; text-transform:none; color:var(--ink); }
+  .path { display:flex; align-items:center; gap:8px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 13px; font-size:16px; font-weight:500; white-space:nowrap; }
+  .arrow { color:var(--muted); font-size:18px; }
+  .detour { display:flex; align-items:center; gap:8px; padding:9px; border:1.5px dashed var(--accent); border-radius:16px; background:rgba(250,93,41,.08); position:relative; }
+  .detour::before { content:"leaves your page"; position:absolute; top:-11px; left:14px; background:#2a1517; color:var(--accent);
+                    font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:0 8px; }
+  .detour .step { border-color:rgba(250,93,41,.35); }
+  .end-bad { background:rgba(255,255,255,.03); color:var(--muted); }
+  .end-good { background:rgba(59,196,122,.14); border-color:rgba(59,196,122,.5); color:#BFF0D3; font-weight:600; }
+  .fix { background:rgba(59,196,122,.08); border-color:rgba(59,196,122,.3); }
+  .note { font-size:14px; color:var(--muted); margin-left:6px; }
+
+  .stats { margin-top:auto; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); padding-top:26px; }
+  .stat .n { font-size:46px; font-weight:700; letter-spacing:-.03em; line-height:1; }
+  .stat .n.accent { color:var(--accent); }
+  .stat .t { font-size:15px; color:var(--muted); margin-top:8px; line-height:1.35; }
+  .src { font-size:13px; color:var(--muted); margin-top:18px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+  <div class="eyebrow">funnel-friction-audit</div>
+  <h1>Your form works. <em>The thank-you page</em> loses the lead.</h1>
+
+  <div class="row">
+    <div class="label">Before<b>Email-gated</b></div>
+    <div class="path">
+      <span class="step">Ad</span><span class="arrow">→</span>
+      <span class="step">Page</span><span class="arrow">→</span>
+      <span class="step">Form</span><span class="arrow">→</span>
+      <div class="detour">
+        <span class="step">"Check your email"</span><span class="arrow">→</span>
+        <span class="step">Open inbox</span><span class="arrow">→</span>
+        <span class="step">Find email</span><span class="arrow">→</span>
+        <span class="step">Tap link</span>
+      </div>
+      <span class="arrow">→</span><span class="step end-bad">Product</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="label">After<b>The 3-part fix</b></div>
+    <div class="path">
+      <span class="step">Ad</span><span class="arrow">→</span>
+      <span class="step">Page</span><span class="arrow">→</span>
+      <span class="step">Form</span><span class="arrow">→</span>
+      <span class="step end-good">Instant access</span>
+      <span class="note">+ success banner, sign-up event fires, email only as backup</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">82</div><div class="t">leads signed up<br>for a free trial</div></div>
+    <div class="stat"><div class="n accent">57</div><div class="t">never clicked<br>a single email</div></div>
+    <div class="stat"><div class="n accent">1</div><div class="t">started<br>the trial</div></div>
+    <div class="stat"><div class="n">94.8%</div><div class="t">of them were<br>on a phone</div></div>
+  </div>
+  <div class="src"><span>One funnel studied. The tool counts taps; it does not invent conversion rates.</span><span>node audit.js https://yoursite.com/free-trial/</span></div>
+</body>
+</html>

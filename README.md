@@ -2,6 +2,8 @@
 
 **Count every tap between your ad and your product, on a phone.**
 
+![Before: the "check your email" thank-you page sends the lead out of your page to the inbox. After: instant access. In one funnel, 82 leads signed up, 57 never clicked an email, 1 started the trial, 94.8% were on a phone.](docs/how-it-works.png)
+
 Most sign-up funnels lose leads after the form, not before it. The classic leak is the thank-you page that says *"check your email"*. In one funnel I studied, 82 leads signed up for a free trial, 57 never clicked a single email, and 1 started the trial. 94.8% of them were on a phone.
 
 This tool walks your page like that lead does and tells you where the friction is.
